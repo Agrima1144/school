@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>School Academic Portal</title>
+<meta name="claude:search" content="Interactive mobile app prototype of a School Academic Portal for students. Student, teacher and admin portals: dashboards, marks, attendance, timetable, quizzes, tests, notes, reports, user management, settings and profiles. Pastel purple design, similar to a school ERP or student app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--page:#efeaff;--bg:#fbf9ff;--card:#fff;--ink:#241a4d;--mute:#6b628f;--line:#e6e0f7;--pri:#6c4ce0;--pri2:#5a3dd0;--blue:#2b7be8;--green:#2fb56a;--orange:#f59e2b;--red:#f2557a;
+--t1:#ffd9df;--t2:#c9f2d9;--t3:#cfe6ff;--t4:#ffe6bd;--t5:#ddd3ff;--t6:#c9f2d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#141026;--bg:#1d1738;--card:#2a2250;--ink:#f1edff;--mute:#a59ccd;--line:#3b3267;--t1:#5a2a3c;--t2:#1f4a35;--t3:#233f66;--t4:#5a4220;--t5:#40337c;--t6:#1f4a35}}
+:root[data-theme="dark"]{--page:#141026;--bg:#1d1738;--card:#2a2250;--ink:#f1edff;--mute:#a59ccd;--line:#3b3267;--t1:#5a2a3c;--t2:#1f4a35;--t3:#233f66;--t4:#5a4220;--t5:#40337c;--t6:#1f4a35}
+html,body{height:100%;margin:0}
+*,*::before,*::after{box-sizing:inherit}
+body{background:var(--page);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+.phone{width:390px;height:820px;max-height:100%;background:var(--bg);border-radius:38px;border:9px solid #1b1535;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(60,30,140,.3)}
+@media(max-width:480px){.phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+.scr.on{display:flex}
+.bar{background:var(--pri);color:#fff;display:flex;align-items:center;gap:12px;padding:16px 16px 14px;font-weight:800;font-size:18px}
+.bar span{flex:1;text-align:center}
+.bar button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;width:32px}
+.body{flex:1;overflow-y:auto;padding:14px 16px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{font-size:17px;margin:16px 0 8px;color:var(--pri)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{width:100%;border:0;border-radius:14px;padding:13px;font-weight:800;font-size:16px;color:#fff;background:var(--pri);cursor:pointer}
+.row{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid var(--line);font-weight:600}
+.row:last-child{border:0}
+/* splash + login */
+.splash,.login{align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(160deg,#d9ccff,#fbf9ff 45%,#ffd8e6)}
+:root:not([data-theme="light"]) .splash,:root:not([data-theme="light"]) .login{}
+.logo{font-size:84px;line-height:1}
+.splash h1,.login h1{margin:8px 0 4px;font-size:34px;line-height:1.1;color:#2a1f6e}
+.login h1{font-size:26px}
+.tag{color:#2a5ed0;font-weight:700}
+.spin{width:34px;height:34px;border:4px solid #b9a8f5;border-top-color:var(--pri);border-radius:50%;margin-top:40px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.login input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;margin-top:12px;background:#fff;color:#241a4d}
+.login .btn{background:linear-gradient(90deg,#2b7be8,#3f8cf3);margin-top:14px}
+.chips{display:flex;gap:10px;margin-top:14px;width:100%}
+.chip{flex:1;border:1px solid var(--line);background:#fff;color:#241a4d;border-radius:14px;padding:10px 4px;font-weight:700;cursor:pointer}
+.chip.sel{border-color:var(--pri);background:#ece6ff}
+.login a{color:var(--blue);font-weight:700;margin-top:18px;display:block}
+/* dashboard */
+.me{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.av{width:72px;height:72px;border-radius:50%;background:var(--t5);display:grid;place-items:center;font-size:38px;border:3px solid #fff}
+.me b{font-size:20px;display:block}.me small{display:block;color:var(--mute);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:16px;padding:16px 8px;font-weight:800;font-size:15px;color:#241a4d;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tile i{font-style:normal;font-size:30px}
+.upd{margin-top:16px;display:flex;justify-content:space-between;font-weight:800}
+.upd a{color:var(--blue);font-size:13px}
+.nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+.nav button{flex:1;border:0;background:none;padding:9px 0 10px;color:var(--mute);font-weight:700;font-size:12px;cursor:pointer}
+.nav button i{display:block;font-style:normal;font-size:20px}
+.nav .sel{color:var(--blue)}
+/* marks */
+.sess{margin:0 auto 12px;display:block;background:#ece6ff;color:#3b2a9a;border:0;border-radius:20px;padding:7px 16px;font-weight:800}
+.pct{display:flex;align-items:center;gap:14px}
+.pct .medal{font-size:46px}.pct b{font-size:38px;color:var(--pri);display:block;line-height:1}
+/* attendance */
+.tabs{display:flex;gap:10px;margin-bottom:12px}
+.tab{flex:1;border:0;border-radius:12px;padding:10px;font-weight:800;background:var(--t3);color:#1f3f7a;cursor:pointer}
+.tab.sel{background:var(--pri);color:#fff}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:30px;font-weight:800}
+.ok{background:var(--t2);border-radius:14px;padding:12px;font-weight:800;margin-top:10px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+/* timetable */
+.days{display:flex;gap:8px;margin-bottom:12px}
+.day{flex:1;border:0;border-radius:20px;padding:8px 0;font-weight:800;background:var(--t3);color:#1f3f7a;cursor:pointer}
+.day.sel{background:var(--pri);color:#fff}
+.per{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-weight:700}
+.per em{font-style:normal;color:var(--mute);width:16px}
+/* quizzes */
+.qz{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.qz>i{font-style:normal;font-size:30px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.qz small{color:var(--mute);font-weight:600;display:block}
+.go{border:0;border-radius:10px;padding:8px;font-weight:800;color:#fff;width:100%;margin-top:8px;cursor:pointer}
+/* leave */
+label{display:block;font-weight:800;margin:12px 0 5px;font-size:14px}
+.f{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
+/* profile */
+.pro{text-align:center;padding:16px 0}
+.pro .av{margin:0 auto 8px;width:90px;height:90px;font-size:48px}
+.menu button{display:flex;width:100%;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 4px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
+.menu .out{color:var(--red)}
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#241a4d;color:#fff;padding:10px 18px;border-radius:20px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.on{opacity:1}
+.tile{color:var(--ink)}.tab:not(.sel),.day:not(.sel){color:var(--ink)}
+.f2{display:flex;align-items:center;gap:10px;margin-bottom:8px}.f2 label{margin:0;width:86px;flex:none}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-weight:600;font-size:14px}
+th{background:var(--t5);padding:9px 6px;text-align:left}td{padding:7px 6px;border-top:1px solid var(--line)}
+.mk{width:60px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;text-align:center}
+.pill{border:0;border-radius:12px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer;color:var(--ink)}
+.P{background:var(--t2)}.A{background:var(--t1)}.L{background:var(--t4)}
+.ic{border:0;background:none;font-size:16px;cursor:pointer;padding:2px 4px}
+.lc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.lc>i{font-style:normal;font-size:26px;width:50px;height:50px;border-radius:12px;display:grid;place-items:center}
+.chart{display:flex;align-items:flex-end;gap:12px;height:190px;padding:10px;border-bottom:2px solid var(--line);margin-top:12px}
+.chart div{flex:1;text-align:center;font-weight:800;font-size:12px}.chart b{display:block;border-radius:6px 6px 0 0;margin:3px 0}
+.g3{grid-template-columns:repeat(3,1fr);gap:8px}.g3 .tile{font-size:12px;padding:12px 2px}.g3 .tile i{font-size:24px}
+.stat b{font-size:28px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+<section class="scr splash on" id="splash">
+  <div class="logo">🎓</div><h1>School<br>Academic Portal</h1><div class="tag">Learn • Grow • Excel</div><div class="spin" aria-label="Loading"></div>
+</section>
+
+<section class="scr login" id="login">
+  <div class="logo" style="font-size:64px">🎓</div><h1>School Academic Portal</h1><div class="tag">Log in to continue</div>
+  <input id="sid" placeholder="Student ID (e.g. 912345)" aria-label="Student ID">
+  <input type="password" id="pw" placeholder="Password" aria-label="Password">
+  <button class="btn" onclick="login()">Log in</button>
+  <div class="chips" id="roles"><button class="chip sel">🎓 Student</button><button class="chip">👩‍🏫 Teacher</button><button class="chip">🛡️ Admin</button></div>
+  <a href="#" onclick="toast('Reset link sent to your registered contact');return false">Forgot password?</a>
+</section>
+
+<section class="scr" id="dash">
+  <div class="bar"><button aria-label="Menu">☰</button><span>My Dashboard</span><button aria-label="Notices" onclick="toast('No new notices')">🔔</button></div>
+  <div class="body">
+    <div class="me"><div class="av">👧</div><div><b>Renu Mangal</b><small>Class : VIII A</small><small>Roll No. : 24</small></div></div>
+    <div class="grid">
+      <button class="tile" style="background:var(--t1)" onclick="go('marks')"><i>📊</i>My Marks</button>
+      <button class="tile" style="background:var(--t2)" onclick="go('att')"><i>✅</i>Attendance</button>
+      <button class="tile" style="background:var(--t3)" onclick="go('tt')"><i>📅</i>Timetable</button>
+      <button class="tile" style="background:var(--t4)" onclick="go('quiz')"><i>🏆</i>Quizzes</button>
+      <button class="tile" style="background:var(--t5)" onclick="go('leave')"><i>📝</i>Leave Application</button>
+      <button class="tile" style="background:var(--t6)" onclick="go('prof')"><i>👤</i>My Profile</button>
+    </div>
+    <div class="upd"><span>📢 Latest Updates</span><a href="#" onclick="toast('No more updates');return false">View All ›</a></div>
+    <div class="card" style="margin-top:8px;font-weight:700"><span class="dot" style="background:var(--orange)"></span>21 Nov 25: Nov 2026</div>
+  </div>
+  <div class="nav"><button class="sel"><i>🏠</i>Home</button><button onclick="go('marks')"><i>📊</i>Marks</button><button onclick="toast('No new notices')"><i>🔔</i>Notices</button><button onclick="go('prof')"><i>👤</i>Profile</button></div>
+</section>
+
+<section class="scr" id="marks">
+  <div class="bar"><button onclick="go('dash')" aria-label="Back">←</button><span>My Marks</span><i style="width:32px"></i></div>
+  <div class="body">
+    <button class="sess">Session : 2026-27 ▾</button>
+    <div class="card pct"><div class="medal">🥇</div><div>Overall Percentage<b>92.5%</b></div></div>
+    <h2>Subject-Wise Marks</h2>
+    <div class="card" id="marklist"></div>
+    <button class="btn" style="margin-top:14px" onclick="toast('Report card downloading…')">⬇ View Report Card</button>
+  </div>
+</section>
+
+<section class="scr" id="att">
+  <div class="bar"><button onclick="go('dash')" aria-label="Back">←</button><span>My Attendance</span><i style="width:32px"></i></div>
+  <div class="body">
+    <div class="tabs"><button class="tab sel" onclick="att(this,95,19,1,0)">This Month</button><button class="tab" onclick="att(this,92,168,9,3)">Overall</button></div>
+    <div class="ring" id="ring" style="--p:95"><div><span id="pv">95%</span></div></div>
+    <div style="text-align:center;font-weight:800;color:var(--pri);font-size:20px">Present</div>
+    <div class="ok">✔ You are regular! Keep it up!</div>
+    <h2>Attendance Summary</h2>
+    <div class="card">
+      <div class="row"><span><i class="dot" style="background:var(--green)"></i>Present</span><b id="ap">19</b></div>
+      <div class="row"><span><i class="dot" style="background:var(--orange)"></i>Absent</span><b id="aa">1</b></div>
+      <div class="row"><span><i class="dot" style="background:var(--blue)"></i>Leave</span><b id="al">0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="tt">
+  <div class="bar"><button onclick="go('dash')" aria-label="Back">←</button><span>Time Table</span><i style="width:32px"></i></div>
+  <div class="body"><div class="days" id="days"></div><div id="periods"></div></div>
+</section>
+
+<section class="scr" id="quiz">
+  <div class="bar"><button onclick="go('dash')" aria-label="Back">←</button><span>Quizzes</span><i style="width:32px"></i></div>
+  <div class="body">
+    <div class="tabs"><button class="tab sel" onclick="qtab(this,0)">Available (2)</button><button class="tab" onclick="qtab(this,1)">Completed (1)</button></div>
+    <div id="qlist"></div>
+  </div>
+</section>
+
+<section class="scr" id="leave">
+  <div class="bar"><button onclick="go('dash')" aria-label="Back">←</button><span>Apply Leave</span><button onclick="toast('No new notices')" aria-label="Notices">🔔</button></div>
+  <div class="body">
+    <label for="lt">Leave Type</label>
+    <select class="f" id="lt"><option value="">Select Leave Type</option><option>Sick Leave</option><option>Family Function</option><option>Other</option></select>
+    <label for="lf">From Date</label><input class="f" type="date" id="lf">
+    <label for="lto">To Date</label><input class="f" type="date" id="lto">
+    <label for="lr">Reason</label><input class="f" id="lr" placeholder="Enter reason...">
+    <button class="btn" style="margin-top:20px;background:var(--red)" onclick="submitLeave()">Submit Application</button>
+  </div>
+</section>
+
+<section class="scr" id="prof">
+  <div class="bar"><button onclick="go('dash')" aria-label="Back">←</button><span>My Profile</span><i style="width:32px"></i></div>
+  <div class="body">
+    <div class="pro"><div class="av">👧</div><b style="font-size:20px">Renu Mangal</b><small style="display:block;color:var(--mute);font-weight:700">Class : VIII A | Roll No. : 24</small></div>
+    <div class="menu">
+      <button onclick="toast('Edit profile coming soon')">✏️ Edit Profile <span>›</span></button>
+      <button onclick="toast('Password change coming soon')">🔒 Change Password <span>›</span></button>
+      <button onclick="toast('No new notices')">🔔 Notifications <span>›</span></button>
+      <button onclick="toast('School Academic Portal v1.0')">ℹ️ About App <span>›</span></button>
+      <button class="out" onclick="go('login')">🚪 Logout <span>›</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="x"></section>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
+function login(){
+  if(!$('sid').value.trim()||!$('pw').value){toast('Enter your ID and password');return;}
+  home0();
+}
+document.querySelectorAll('#roles .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#roles .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');});
+setTimeout(()=>{if($('splash').classList.contains('on'))go('login')},2200);
+
+const marks=[['Mathematics',96],['Science',94],['English',92],['Hindi',90],['Social Science',93]];
+$('marklist').innerHTML=marks.map(m=>`<div class="row"><span>${m[0]}</span><b>${m[1]} / 100</b></div>`).join('');
+
+function att(b,p,pr,ab,lv){b.parentNode.querySelectorAll('.tab').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+  $('ring').style.setProperty('--p',p);$('pv').textContent=p+'%';$('ap').textContent=pr;$('aa').textContent=ab;$('al').textContent=lv;}
+
+const tt={Mon:['Mathematics','Science','English','Hindi','Social Science','Computer'],Tue:['English','Mathematics','Computer','Science','Hindi','Social Science'],Wed:['Science','Social Science','Mathematics','English','Hindi','Computer'],Thu:['Hindi','English','Science','Mathematics','Computer','Social Science'],Fri:['Computer','Hindi','Social Science','Science','English','Mathematics']};
+function day(d){$('days').innerHTML=Object.keys(tt).map(k=>`<button class="day ${k===d?'sel':''}" onclick="day('${k}')">${k}</button>`).join('');
+  $('periods').innerHTML=tt[d].map((s,i)=>`<div class="per"><em>${i+1}</em>${s}</div>`).join('');}
+day('Mon');
+
+const quizzes=[
+ [{n:'Math Quiz',c:'Fractions',q:15,t:20,i:'❓',bg:'var(--t5)',col:'var(--blue)'},{n:'Science Quiz',c:'Our Environment',q:10,t:15,i:'🧪',bg:'var(--t2)',col:'var(--green)'}],
+ [{n:'English Quiz',c:'Tenses',q:12,t:15,i:'📖',bg:'var(--t3)',score:'10 / 12'}]];
+function qtab(b,k){b.parentNode.querySelectorAll('.tab').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+  $('qlist').innerHTML=quizzes[k].map(q=>`<div class="card qz"><i style="background:${q.bg}">${q.i}</i><div style="flex:1"><b>${q.n}</b><small>(Chapter: ${q.c})<br>${q.q} Questions • ${q.t} min</small>
+  ${q.score?`<b style="color:var(--green);display:block;margin-top:6px">Score: ${q.score}</b>`:`<button class="go" style="background:${q.col}" onclick="toast('Starting ${q.n}…')">Start Quiz</button>`}</div></div>`).join('');}
+qtab(document.querySelector('#quiz .tab'),0);
+
+function submitLeave(){
+  if(!$('lt').value||!$('lf').value||!$('lto').value||!$('lr').value.trim()){toast('Fill in all fields to submit');return;}
+  if($('lto').value<$('lf').value){toast('To date must be after From date');return;}
+  toast('Leave application submitted');['lt','lf','lto','lr'].forEach(i=>$(i).value='');setTimeout(()=>go('dash'),900);
+}
+/* ===== Teacher & Admin ===== */
+let role=0,qt=0,nk=0,rk=0,ut=0;
+const ST=[['Riya Sharma',18],['Aman Verma',20],['Priya Singh',17],['Mohit Jain',19],['Sneha Meena',20]],ADM=[95,92,88,90,94];
+const TS=[['Unit Test - I','Mathematics','VIII A','08 Dec 2026',0],['Mid Term Test','Science','VIII A','15 Dec 2026',0],['Quiz - 1','English','VIII B','10 Dec 2026',1],['Science Quiz','Science','VIII B','03 Dec 2026',1]];
+const NT=[['Maths Notes (Chapter 1)','2.5 MB',0],['Science Notes (Chapter 1)','1.8 MB',0],['English Grammar','1.2 MB',1],['Fractions Worksheet','0.9 MB',1]];
+const US=[[['S001','Riya Sharma','VIII A'],['S002','Aman Verma','VIII A'],['S003','Priya Singh','VII B'],['S004','Mohit Jain','IX A'],['S005','Sneha Meena','IX A']],[['T001','Neha Sharma','VIII A'],['T002','Rahul Gupta','IX A'],['T003','Anita Rao','VII B']],[['ADM001','Super Admin','—']]];
+const RD=[[78,72,85,76,80],[96,90,94,88,92],[82,75,88,79,84]],C=['#3fa0f5','#3ecf8e','#f2707a','#ffb43a','#ffa21a'];
+const CL=['VIII A','VIII B','IX A'],SB=['Mathematics','Science','English'];
+document.querySelectorAll('#roles .chip').forEach((c,i)=>c.addEventListener('click',()=>{role=i;$('sid').placeholder=['Student ID (e.g. 912345)','Teacher ID (e.g. T001)','Admin ID (e.g. ADM001)'][i];}));
+const bar=(t,b,ic='←',r='<i style="width:32px"></i>')=>`<div class="bar"><button onclick="${b}" aria-label="${ic=='☰'?'Menu':'Back'}">${ic}</button><span>${t}</span>${r}</div>`;
+function X(t,body,b,o={}){$('x').innerHTML=bar(t,b,o.ic,o.r)+`<div class="body">${body}</div>`;go('x');}
+const S=(l,o)=>`<div class="f2"><label>${l}</label><select class="f" aria-label="${l}">${o.map(x=>`<option>${x}</option>`).join('')}</select></div>`;
+const tabs=(a,s,f)=>`<div class="tabs">${a.map((x,i)=>`<button class="tab ${i==s?'sel':''}" onclick="${f}(${i})">${x}</button>`).join('')}</div>`;
+const TL=a=>a.map(x=>`<button class="tile" style="background:var(--${x[3]})" onclick="${x[2]}"><i>${x[0]}</i>${x[1]}</button>`).join('');
+const SAVE=(t,m)=>`<button class="btn" style="margin-top:16px" onclick="toast('${m}')">${t}</button>`;
+function home0(){if(role==0){go('dash');return}home();}
+function home(){rk=0;role==1?tD():aD();}
+function tD(){X('Teacher Dashboard',`<div class="me"><div class="av">👩‍🏫</div><div><small>Welcome</small><b>Mrs. Neha Sharma</b><small>Teacher</small></div></div><div class="grid">${TL([['👥','My Classes (3)','tcl()','t3'],['✏️','Edit Marks','mk()','t1'],['✅','Attendance','at()','t2'],['📝','Tests & Quizzes','tq()','t4'],['📚','Notes & Study Material','nt()','t5'],['📊','Reports','tr()','t6']])}</div><h2>Quick Links</h2><div class="grid"><button class="chip" onclick="pf('Mrs. Neha Sharma','Teacher • Class VIII A','👩‍🏫',[['🔒','Change Password'],['🔔','Notification Settings'],['📘','Subjects Assigned'],['🧡','Help & Support']])">👤 View Profile</button><button class="chip" style="color:var(--red)" onclick="go('login')">🚪 Logout</button></div>`,"toast('Menu')",{ic:'☰'});}
+function aD(){X('Admin Dashboard',`<div class="card me" style="margin-bottom:12px"><div class="av" style="background:#ffd45a">👑</div><div><small>Welcome</small><b>Super Admin</b><small>(ADM001)</small></div></div><div class="grid">${[['Total Students',248,'t3'],['Total Teachers',28,'t2'],['Total Classes',12,'t4'],['Total Subjects',18,'t5']].map(s=>`<div class="tile stat" style="background:var(--${s[2]})"><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div><h2>Quick Actions</h2><div class="grid g3">${TL([['👥','Manage Users','mu()','t3'],['✏️','Edit Marks','mk()','t1'],['✅','Attendance','at()','t2'],['📝','Tests & Quizzes','tq()','t4'],['📊','Reports','ar()','t5'],['⚙️','Settings','stg()','t3']])}</div><div style="text-align:center;font-weight:800;margin-top:16px;color:var(--green)">● System Running Smoothly</div><div class="grid" style="margin-top:12px"><button class="chip" onclick="pf('Super Admin','(ADM001)','👑',[['🔒','Change Password'],['📋','View Activity Logs'],['🛡️','Manage Permissions'],['ℹ️','About App']],'<span class=&quot;pill P&quot;>Active</span>')">👤 Profile</button><button class="chip" style="color:var(--red)" onclick="go('login')">🚪 Logout</button></div>`,"toast('Menu')",{ic:'☰',r:`<button onclick="toast('No new alerts')" aria-label="Alerts">🔔</button>`});}
+function tcl(){X('My Classes',[['VIII A','A',32,'t3'],['VIII B','B',30,'t2'],['IX A','A',34,'t5']].map(c=>`<button class="lc" onclick="at()"><i style="background:var(--${c[3]})">👥</i><span>Class : ${c[0]}<br><small>Section : ${c[1]} · Students : ${c[2]}</small></span></button>`).join(''),'home()',{r:`<button onclick="toast('Add class coming soon')" aria-label="Add class">＋</button>`});}
+function mk(){const ad=role==2;X('Edit Marks',S('Class',CL)+S('Subject',SB)+(ad?`<button class="btn" style="margin:4px 0 12px;width:auto;padding:10px 24px" onclick="toast('Students loaded')">Get Students</button>`:S('Exam Type',['Unit Test - I','Mid Term','Final']))+`<table><tr><th>Roll No.</th><th>Student Name</th><th>Marks</th></tr>${ST.map((s,i)=>`<tr><td>${i+1}</td><td>${s[0]}</td><td><input class="mk" type="number" min="0" max="100" value="${ad?ADM[i]:s[1]}" aria-label="Marks for ${s[0]}"></td></tr>`).join('')}</table>`+SAVE('💾 Save Marks','Marks saved'),'home()');}
+function cyc(b){const o=['Present','Absent','Leave'],i=(o.indexOf(b.textContent)+1)%3;b.textContent=o[i];b.className='pill '+'PAL'[i];}
+function at(){const v=role==2?[0,1,0,2,0]:[0,0,1,0,2],o=['Present','Absent','Leave'];X('Attendance',S('Class',CL)+`<div class="f2"><label>Date</label><input class="f" type="date" value="2026-12-08" aria-label="Date"></div><table><tr><th>Roll No.</th><th>Student Name</th><th>Status</th></tr>${ST.map((s,i)=>`<tr><td>${i+1}</td><td>${s[0]}</td><td><button class="pill ${'PAL'[v[i]]}" onclick="cyc(this)">${o[v[i]]}</button></td></tr>`).join('')}</table><small style="color:var(--mute);display:block;margin-top:6px">Tap a status to change it.</small>`+SAVE('✔ Save Attendance','Attendance saved'),'home()');}
+function tq(k){if(k!==undefined)qt=k;X('Tests & Quizzes',tabs(['Tests','Quizzes'],qt,'tq')+TS.map((t,i)=>[t,i]).filter(a=>a[0][4]==qt).map(([t,i])=>`<div class="card qz" style="padding:10px"><div style="flex:1"><b>${t[0]}</b><small>${t[1]} · ${t[2]} · ${t[3]}</small></div>${role==2?`<button class="ic" onclick="toast('Editing ${t[0]}')" aria-label="Edit ${t[0]}">✏️</button><button class="ic" onclick="TS.splice(${i},1);tq()" aria-label="Delete ${t[0]}">🗑️</button>`:`<button class="tab" style="flex:none;padding:6px 12px" onclick="toast('Managing ${t[0]}')">Manage</button>`}</div>`).join('')+`<button class="btn" style="margin-top:10px" onclick="${qt?'cq()':'nTest()'}">＋ ${qt?'Create Quiz':'Create New Test'}</button>`,'home()');}
+function nTest(){TS.push(['New Test','Mathematics','VIII A','20 Dec 2026',0]);tq(0);toast('Test created');}
+function cq(){X('Create Quiz',S('Class',CL)+S('Subject',SB)+`<label for="qn">Quiz Title</label><input class="f" id="qn" value="Science Quiz - 1"><div class="f2" style="margin-top:10px"><label>Total Marks</label><input class="f" type="number" value="10" aria-label="Total marks"></div><div class="f2"><label>Time (min)</label><input class="f" type="number" value="15" aria-label="Time limit in minutes"></div><h2>Questions</h2><div id="qs"></div><button class="tab" style="width:100%" onclick="aq()">＋ Add Question</button><button class="btn" style="margin-top:16px" onclick="pubQ()">✈ Publish Quiz</button>`,'tq(1)');}
+function aq(){const d=document.createElement('div');d.className='card';d.style.marginBottom='8px';d.innerHTML='<input class="f" placeholder="Question" aria-label="Question"><input class="f" style="margin-top:6px" placeholder="Correct answer" aria-label="Correct answer">';$('qs').appendChild(d);}
+function pubQ(){TS.push([$('qn').value.trim()||'Untitled Quiz','Science','VIII A','20 Dec 2026',1]);tq(1);toast('Quiz published');}
+function nt(k){if(k!==undefined)nk=k;X('Notes & Study Material',tabs(['Notes','Study Material'],nk,'nt')+NT.filter(n=>n[2]==nk).map(n=>`<div class="card qz" style="padding:10px"><i style="font-size:12px;font-weight:800;background:var(--t1);border-radius:8px;width:44px;height:44px">PDF</i><div style="flex:1"><b>${n[0]}</b><small>${n[1]}</small></div><button class="ic" onclick="toast('Downloading…')" aria-label="Download ${n[0]}">⬇</button></div>`).join('')+`<button class="btn" style="margin-top:12px" onclick="NT.push(['New Material','1.0 MB',nk]);nt();toast('Material uploaded')">☁ Upload Material</button>`,'home()');}
+function tr(k){if(k!==undefined)rk=k;X('Student Reports',S('Class',CL)+tabs(['Marks','Attendance','Performance'],rk,'tr')+`<div class="chart">${RD[rk].map((v,i)=>`<div>${v}<b style="height:${v*1.4}px;background:${C[i]}"></b><small>${ST[i][0].split(' ')[0]}</small></div>`).join('')}</div>`+SAVE('⬇ Download Report','Report downloading…'),'home()');}
+function ar(k){if(k!==undefined)rk=k;const p=rk?94:92.5;X('Reports',tabs(['Performance','Attendance'],rk,'ar')+`<div class="card" style="display:flex;align-items:center;gap:16px"><div class="ring" style="--p:${p};margin:0;flex:none;width:120px;height:120px"><div style="width:94px;height:94px;font-size:18px;text-align:center;line-height:1.1">${p}%<br>Overall</div></div><div style="font-weight:700;line-height:2"><i class="dot" style="background:var(--green)"></i>Excellent 70%<br><i class="dot" style="background:var(--blue)"></i>Good 20%<br><i class="dot" style="background:var(--orange)"></i>Average 10%</div></div><h2>🏆 Top Performers</h2><div class="card">${[['Riya Sharma',98],['Aman Verma',96],['Priya Singh',94]].map((t,i)=>`<div class="row"><span>${i+1}. ${t[0]}</span><b>${t[1]}%</b></div>`).join('')}</div>`+SAVE('⬇ Download Report','Report downloading…'),'home()');}
+function mu(k){if(k!==undefined)ut=k;const w=['Student','Teacher','Admin'][ut];X('Manage Users',tabs(['Students','Teachers','Admins'],ut,'mu')+`<button class="btn" style="margin-bottom:12px" onclick="US[ut].push(['${'STA'[ut]}'+String(US[ut].length+1).padStart(3,'0'),'New ${w}','—']);mu()">＋ Add ${w}</button><div style="overflow-x:auto"><table><tr><th>ID</th><th>Name</th><th>Class</th><th>Status</th><th>Action</th></tr>${US[ut].map((u,i)=>`<tr><td>${u[0]}</td><td>${u[1]}</td><td>${u[2]}</td><td><span class="pill P">Active</span></td><td><button class="ic" onclick="toast('Editing ${u[0]}')" aria-label="Edit ${u[1]}">✏️</button><button class="ic" onclick="US[ut].length>1?(US[ut].splice(${i},1),mu()):toast('Keep at least one account')" aria-label="Delete ${u[1]}">🗑️</button></td></tr>`).join('')}</table></div>`,'home()');}
+function stg(){X('System Settings',`<div class="menu">${[['🏫','School Information'],['📅','Academic Session 2026-27'],['👥','Manage Classes & Sections'],['📘','Subject Management'],['🔑','Teacher Permissions'],['🔒','Security Settings'],['💾','Backup & Restore Data'],['🔔','Notification Settings']].map(i=>`<button onclick="toast('${i[1]} coming soon')">${i[0]} ${i[1]} <span>›</span></button>`).join('')}</div>`,'home()');}
+function pf(n,sub,ic,items,badge=''){X(role==1?'Profile & Settings':'Admin Profile',`<div class="pro"><div class="av">${ic}</div><b style="font-size:20px">${n}</b><small style="display:block;color:var(--mute);font-weight:700">${sub}</small>${badge.replace(/&quot;/g,'"')}</div><div class="menu">${items.map(i=>`<button onclick="toast('${i[1]} coming soon')">${i[0]} ${i[1]} <span>›</span></button>`).join('')}<button class="out" onclick="go('login')">🚪 Logout <span>›</span></button></div>`,'home()');}
+</script>
+</body>
+</html>
